@@ -1,4 +1,4 @@
-﻿import logging
+import logging
 import os
 import sys
 
@@ -30,7 +30,6 @@ async def get_fast_path_stats_api():
     from rag.hybrid_search import get_fast_path_stats
     return get_fast_path_stats()
 
-app.include_router(fast_path_router)
 from app.api.admin import router as admin_router
 from app.api.docs import router as docs_router
 from app.routers.profile import router as profile_router
@@ -93,6 +92,7 @@ app.include_router(health_router)
 app.include_router(admin_router)
 app.include_router(docs_router)
 app.include_router(profile_router)
+app.include_router(fast_path_router)
 
 from fastapi.exceptions import RequestValidationError, HTTPException
 

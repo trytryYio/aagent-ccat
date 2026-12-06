@@ -22,6 +22,8 @@ from app.graph.nodes import (
     finalize_node,
     docs_search_node,
     docs_retrieve_node,
+    load_profile_node,
+    save_profile_node,
 )
 
 logger = logging.getLogger(__name__)
