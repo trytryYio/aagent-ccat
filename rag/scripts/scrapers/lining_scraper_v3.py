@@ -63,8 +63,9 @@ DETAIL_CACHE_JSON = os.path.join(_DATA_DIR, "lining_detail_cache.json")
 # ─── URL 与 API 常量 ────────────────────────────────────────────────
 BASE_LIST_URL = "https://store.lining.com/goods/list"
 LIST_API_KEY = "goods-jh-query/search/lining/list/page"
-# 详情页 URL 模板 (History路由，UmiJS routerBase="/")
-DETAIL_URL_TMPL = "https://store.lining.com/goods/detail/{spuId}"
+# 详情页 URL 模板（真实路由是 query 形式 /goods/detail?spuId=xxx；
+# 旧的 /goods/detail/{spuId} 会被 SPA 渲染成 404 页，是详情长期抓不到的主因之一）
+DETAIL_URL_TMPL = "https://store.lining.com/goods/detail?spuId={spuId}"
 # 已知的详情页 API 路径模式 (需要在运行时验证)
 DETAIL_API_PATTERNS = [
     "goods-jh-query/search/lining/detail",
