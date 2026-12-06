@@ -32,6 +32,18 @@ DASHSCOPE_BASE = "https://dashscope.aliyuncs.com/compatible-mode/v1"
 EMBED_MODEL = os.environ.get("EMBED_MODEL", "text-embedding-v3")
 EMBED_DIM = int(os.environ.get("EMBED_DIM", "1024"))
 
+# 文本向量化后端：
+# - auto（默认）：有 DASHSCOPE_API_KEY 时走阿里云 text-embedding-v3，否则本地 BGE-M3
+# - dashscope：强制云端（无 key 时报错返回空向量）
+# - local：强制本地 BGE-M3（1024d，离线可用，无需任何 API Key）
+EMBED_PROVIDER = os.environ.get("EMBED_PROVIDER", "auto").strip().lower()
+# 本地文本模型目录：默认项目根 models/bge-m3；不存在时回退到 HF 仓库名（走 HF_ENDPOINT 镜像）
+_LOCAL_TEXT_DIR = os.environ.get(
+    "LOCAL_TEXT_MODEL",
+    os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "models", "bge-m3"),
+)
+_LOCAL_TEXT_NAME = os.environ.get("LOCAL_TEXT_MODEL_NAME", "BAAI/bge-m3")
+
 
 class EmbeddingEngine:
     """
@@ -48,26 +60,49 @@ class EmbeddingEngine:
         return cls._instance
 
     def _init(self):
-        self.device = None  # 延迟到 _ensure_clip 时检测
+        self.device = None  # 延迟到首次加载模型时检测
         self._api_key = os.environ.get("DASHSCOPE_API_KEY", "")
         self.clip_model = None  # CLIP 延迟加载（仅图片向量化时）
+        self.text_model = None  # 本地 BGE-M3 延迟加载（无 DashScope key / EMBED_PROVIDER=local 时使用）
 
-    # ---- 阿里云文本向量化 ----
-    def embed_text(self, text: str) -> List[float]:
-        if not self._api_key:
-            logger.error("DASHSCOPE_API_KEY 未配置，无法向量化")
-            return []
-        out = self.embed_text_batch([text])
-        return out[0] if out else []
+    # ---- 文本向量化：云端 DashScope / 本地 BGE-M3 双后端 ----
+    def _use_dashscope(self) -> bool:
+        if EMBED_PROVIDER == "dashscope":
+            return True
+        if EMBED_PROVIDER == "local":
+            return False
+        # auto：有 key 走云端，无 key 自动降级本地 BGE-M3（离线可跑）
+        return bool(self._api_key)
 
-    def embed_text_batch(self, texts: List[str], batch_size: int = 10) -> List[List[float]]:
-        """批量文本向量化（阿里云 text-embedding-v3，1024d）。"""
-        if not texts:
-            return []
-        if not self._api_key:
-            logger.error("DASHSCOPE_API_KEY 未配置")
+    def _ensure_local_text(self):
+        """延迟加载本地 BGE-M3（1024d，离线可用，无需 API Key）。"""
+        if self.text_model is None:
+            import torch
+            from sentence_transformers import SentenceTransformer
+
+            if self.device is None:
+                self.device = "cuda" if torch.cuda.is_available() else ("mps" if torch.backends.mps.is_available() else "cpu")
+            src = _LOCAL_TEXT_DIR if os.path.isdir(_LOCAL_TEXT_DIR) else _LOCAL_TEXT_NAME
+            logger.info(f"加载本地文本向量模型: {src} (device={self.device})")
+            self.text_model = SentenceTransformer(src, device=self.device)
+            logger.info("本地文本向量模型加载成功 (BGE-M3 1024d)")
+        return self.text_model
+
+    def _embed_text_local(self, texts: List[str], batch_size: int = 16) -> List[List[float]]:
+        try:
+            model = self._ensure_local_text()
+            vectors = model.encode(
+                texts,
+                batch_size=batch_size,
+                normalize_embeddings=True,
+                show_progress_bar=False,
+            )
+            return [v.tolist() for v in vectors]
+        except Exception as e:
+            logger.error(f"本地 BGE-M3 向量化失败: {e}")
             return [[] for _ in texts]
 
+    def _embed_text_dashscope(self, texts: List[str], batch_size: int = 10) -> List[List[float]]:
         headers = {"Authorization": f"Bearer {self._api_key}", "Content-Type": "application/json"}
         results = [None] * len(texts)
         for i in range(0, len(texts), batch_size):
@@ -84,6 +119,21 @@ class EmbeddingEngine:
             except Exception as e:
                 logger.error(f"阿里云向量化失败(批 {i}): {e}")
         return [r if r is not None else [] for r in results]
+
+    def embed_text(self, text: str) -> List[float]:
+        out = self.embed_text_batch([text], batch_size=1)
+        return out[0] if out else []
+
+    def embed_text_batch(self, texts: List[str], batch_size: int = 10) -> List[List[float]]:
+        """批量文本向量化（1024d）：优先云端 text-embedding-v3，否则本地 BGE-M3。"""
+        if not texts:
+            return []
+        if self._use_dashscope():
+            if not self._api_key:
+                logger.error("EMBED_PROVIDER=dashscope 但 DASHSCOPE_API_KEY 未配置")
+                return [[] for _ in texts]
+            return self._embed_text_dashscope(texts, batch_size)
+        return self._embed_text_local(texts, batch_size)
 
     # ---- 本地 CLIP 图片向量化 ----
     def _ensure_clip(self):
