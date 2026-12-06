@@ -1,0 +1,3 @@
+#!/bin/sh
+# 提交前拦截真实密钥（安装：git config core.hooksPath .githooks）
+python scripts/check_secrets.py || exit 1

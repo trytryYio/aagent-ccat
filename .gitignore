@@ -52,8 +52,13 @@ data/
 !android/**/data/
 !android/**/data/**/
 
-# Environment
+# Environment（.env 一律不入库；只允许 .env.example 模板）
 .env
+.env.*
+!.env.example
+!**/.env.example
+*.pem
+*.key
 **/application-local.yml
 **/application-secret.yml
 #skills
