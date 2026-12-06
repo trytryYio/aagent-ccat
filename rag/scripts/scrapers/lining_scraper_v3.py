@@ -52,7 +52,8 @@ logger = logging.getLogger(__name__)
 
 # ─── 路径常量 ────────────────────────────────────────────────────────
 _SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-_RAG_DIR = os.path.dirname(_SCRIPT_DIR)
+# rag/scripts/scrapers -> rag/scripts -> rag（少向上一层会把产物写进 rag/scripts/data，后端读不到）
+_RAG_DIR = os.path.dirname(os.path.dirname(_SCRIPT_DIR))
 _DATA_DIR = os.path.join(_RAG_DIR, "data")
 IMAGES_DIR = os.path.join(_DATA_DIR, "images")
 PRODUCTS_CSV = os.path.join(_DATA_DIR, "products.csv")
