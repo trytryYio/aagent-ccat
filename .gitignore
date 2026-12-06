@@ -50,6 +50,8 @@ node_modules/
 models/*/
 models/*.log
 models/*.err
+models/*.csv
+models/shoe_details/
 
 # Docker
 data/

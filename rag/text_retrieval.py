@@ -17,6 +17,7 @@ def search_by_text(
     tenant_id: Optional[str] = None,
     qdrant_filter=None,
     collection_name: str = "products",
+    dedupe_by_spu: bool = False,
 ) -> List[SearchResult]:
     client = get_qdrant_client()
 
@@ -34,16 +35,28 @@ def search_by_text(
 
     try:
         # 先不做 category 硬过滤，多取一些结果再软过滤
+        # SKU 级数据（同一 SPU 多个颜色/尺码）去重时需要更多候选，避免 top_k 被同款占满
+        fetch_limit = top_k * (6 if dedupe_by_spu else (3 if category_filter else 1))
         search_results = client.query_points(
             collection_name=collection_name,
             query=text_embedding,
             using="text",
             query_filter=query_filter,
-            limit=top_k * 3 if category_filter else top_k,
+            limit=fetch_limit,
             with_payload=True,
             score_threshold=score_threshold,
         ).points
 
+        def _spu_key(payload: dict) -> str:
+            """SPU 级去重键：优先 payload.spu_id，其次从 product_id(lining_{spu}_{sku}) 提取。"""
+            spu = str(payload.get("spu_id") or "")
+            if spu:
+                return "spu:" + spu
+            pid = str(payload.get("product_id") or "")
+            parts = pid.split("_")
+            return "spu:" + parts[1] if len(parts) >= 2 else "pid:" + pid
+
+        seen_spu: set[str] = set()
         results: List[SearchResult] = []
         for res in search_results:
             payload = res.payload
@@ -52,6 +65,11 @@ def search_by_text(
                 data_category = str(payload.get("category", ""))
                 if category_filter not in data_category:
                     continue
+            if dedupe_by_spu:
+                key = _spu_key(payload)
+                if key in seen_spu:
+                    continue
+                seen_spu.add(key)
             results.append(
                 SearchResult(
                     product_id=str(payload.get("product_id", "")),
@@ -76,6 +94,11 @@ def search_by_text(
                 payload = res.payload
                 already_in = any(r.product_id == str(payload.get("product_id", "")) for r in results)
                 if not already_in:
+                    if dedupe_by_spu:
+                        key = _spu_key(payload)
+                        if key in seen_spu:
+                            continue
+                        seen_spu.add(key)
                     results.append(
                         SearchResult(
                             product_id=str(payload.get("product_id", "")),
