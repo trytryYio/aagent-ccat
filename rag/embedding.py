@@ -85,7 +85,10 @@ class EmbeddingEngine:
             src = _LOCAL_TEXT_DIR if os.path.isdir(_LOCAL_TEXT_DIR) else _LOCAL_TEXT_NAME
             logger.info(f"加载本地文本向量模型: {src} (device={self.device})")
             self.text_model = SentenceTransformer(src, device=self.device)
-            logger.info("本地文本向量模型加载成功 (BGE-M3 1024d)")
+            # 控制推理序列长度：商品文本普遍很短，序列越短 CPU 编码越快（可用环境变量覆盖）
+            max_len = int(os.environ.get("LOCAL_TEXT_MAX_LEN", "256"))
+            self.text_model.max_seq_length = max_len
+            logger.info(f"本地文本向量模型加载成功 (1024d, max_seq_length={max_len})")
         return self.text_model
 
     def _embed_text_local(self, texts: List[str], batch_size: int = 16) -> List[List[float]]:

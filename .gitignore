@@ -46,6 +46,11 @@ build/
 node_modules/
 *.tsbuildinfo
 
+# 本地向量模型（模型权重 1.3GB+ 不入库，只保留 models/*.py 脚本）
+models/*/
+models/*.log
+models/*.err
+
 # Docker
 data/
 !data/.gitkeep
