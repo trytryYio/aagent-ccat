@@ -37,6 +37,17 @@ class ProfileStore:
         if not settings.redis_enabled:
             logger.info("Redis 已禁用，ProfileStore 使用空操作模式")
             return
+        from app.core.redis_utils import is_redis_reachable
+
+        # 先探活再构造客户端：原实现不探测就置 _redis_available=True，
+        # Redis 不可用时首个请求才会撞上 25-47s 的超时重试。
+        if not is_redis_reachable(settings.redis_host, settings.redis_port):
+            logger.warning(
+                "ProfileStore: Redis %s:%s 不可达，画像存储降级",
+                settings.redis_host,
+                settings.redis_port,
+            )
+            return
         try:
             self._redis = redis_async.Redis(
                 host=settings.redis_host,
@@ -44,7 +55,7 @@ class ProfileStore:
                 db=settings.redis_db,
                 password=settings.redis_password or None,
                 decode_responses=True,
-                socket_connect_timeout=2,
+                socket_connect_timeout=1,
                 socket_timeout=2,
             )
             self._redis_available = True

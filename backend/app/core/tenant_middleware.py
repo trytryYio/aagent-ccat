@@ -38,6 +38,16 @@ class TenantMiddleware(BaseHTTPMiddleware):
         # 3. 提取 X-Tenant-ID
         tenant_id = request.headers.get("X-Tenant-ID", DEFAULT_TENANT_ID)
 
+        # 3.1 降级模式：Redis 不可用时租户元数据不存在，若继续走第 4 步会
+        #     让所有业务接口返回 403 tenant_not_found，与 SessionManager
+        #     「Redis 失败降级内存」的既定设计矛盾。此时仅告警并放行。
+        if not tenant_mgr.available:
+            logger.warning(
+                "TenantManager 降级模式（Redis 不可用），按默认租户处理: %s", tenant_id
+            )
+            request.state.tenant_id = tenant_id
+            return await call_next(request)
+
         # 4. 校验租户是否存在
         tenant = tenant_mgr.get_tenant(tenant_id)
         if not tenant:

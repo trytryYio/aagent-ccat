@@ -1,4 +1,4 @@
-﻿"""跨 Agent 共享状态管理：基于 Redis 的 Pub/Sub + Hash 状态共享。"""
+"""跨 Agent 共享状态管理：基于 Redis 的 Pub/Sub + Hash 状态共享。"""
 from __future__ import annotations
 
 import json
@@ -35,9 +35,13 @@ class SharedStateManager:
     async def _get_redis(self) -> aioredis.Redis:
         """获取或创建 Redis 连接（延迟初始化）。"""
         if self._redis is None:
+            # 补上连接超时：否则 Redis 不可达时首个调用会长时间挂起
+            # （redis-py 默认连接重试实测可达 25-47s）。
             self._redis = aioredis.from_url(
                 self._redis_url,
                 decode_responses=True,
+                socket_connect_timeout=1,
+                socket_timeout=2,
             )
         return self._redis
 

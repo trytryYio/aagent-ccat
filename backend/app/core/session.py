@@ -74,6 +74,17 @@ class SessionManager:
         if not settings.redis_enabled:
             logger.info("Redis 已禁用，使用内存会话")
             return
+        from app.core.redis_utils import is_redis_reachable
+
+        # 先做 1s 级 TCP 探活：Redis 不可达时直接降级，避免 redis-py 内部重试
+        # 把启动拖慢到数十秒（实测单次 ping 25-47s）。
+        if not is_redis_reachable(settings.redis_host, settings.redis_port):
+            logger.warning(
+                "Redis %s:%s 不可达，降级为内存会话",
+                settings.redis_host,
+                settings.redis_port,
+            )
+            return
         try:
             self._redis = redis.Redis(
                 host=settings.redis_host,
@@ -81,7 +92,7 @@ class SessionManager:
                 db=settings.redis_db,
                 password=settings.redis_password or None,
                 decode_responses=True,
-                socket_connect_timeout=2,
+                socket_connect_timeout=1,
                 socket_timeout=2,
                 health_check_interval=30,
             )

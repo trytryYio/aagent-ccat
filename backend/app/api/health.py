@@ -36,13 +36,14 @@ async def ready():
 
     # Qdrant
     try:
-        from rag.db_client import get_qdrant_client
+        from rag.db_client import get_qdrant_client, is_qdrant_reachable
+
+        # 本地无 Qdrant 时先做 1s TCP 探活，避免每次 /ready 都等两次连接超时
+        # （实测 host=localhost 时单次 get_collections 约 4s）。云端配置跳过探活。
+        if not is_qdrant_reachable(timeout=1.0):
+            raise RuntimeError("qdrant port unreachable")
         client = get_qdrant_client()
-        if settings.qdrant_url and settings.qdrant_api_key:
-            # 云端模式：初始化成功即认为配置可用；get_collections 可能因路径前缀/API 权限返回 404
-            client.get_collections()
-        else:
-            client.get_collections()
+        client.get_collections()
         checks["qdrant"] = "ok"
     except Exception as e:
         err_str = str(e)

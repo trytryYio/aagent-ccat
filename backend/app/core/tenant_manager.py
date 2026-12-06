@@ -36,6 +36,19 @@ class TenantManager:
 
     def _init_redis(self):
         """复用 session.py 的 Redis 连接逻辑。"""
+        if not settings.redis_enabled:
+            logger.info("Redis 已禁用，TenantManager 使用内存模式（无租户元数据）")
+            return
+        from app.core.redis_utils import is_redis_reachable
+
+        # 与 SessionManager 共用 1s TCP 探活（结果缓存），避免 redis-py 内部重试
+        if not is_redis_reachable(settings.redis_host, settings.redis_port):
+            logger.warning(
+                "TenantManager: Redis %s:%s 不可达，租户功能降级",
+                settings.redis_host,
+                settings.redis_port,
+            )
+            return
         try:
             self._redis = redis.Redis(
                 host=settings.redis_host,
@@ -43,7 +56,7 @@ class TenantManager:
                 db=settings.redis_db,
                 password=settings.redis_password or None,
                 decode_responses=True,
-                socket_connect_timeout=2,
+                socket_connect_timeout=1,
                 socket_timeout=2,
             )
             self._redis.ping()
@@ -52,6 +65,11 @@ class TenantManager:
         except Exception as e:
             self._redis_available = False
             logger.warning(f"TenantManager Redis 连接失败: {e}")
+
+    @property
+    def available(self) -> bool:
+        """Redis 是否可用（租户元数据/配额依赖 Redis）。"""
+        return self._redis_available
 
     def _meta_key(self, tenant_id: str) -> str:
         return f"{settings.redis_key_prefix}:tenant:meta:{tenant_id}"

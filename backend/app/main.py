@@ -12,6 +12,16 @@ load_dotenv(_env_path, override=True)
 
 os.environ.setdefault("HF_ENDPOINT", "https://hf-mirror.com")
 
+# Windows 上 NO_PROXY 可能含 "[::1]" 这类带方括号的 IPv6 条目，httpx 0.28+
+# 解析时会抛 InvalidURL（QdrantClient / LLM 的 httpx 客户端都会受影响）。
+# 在导入业务模块之前规范化一次，修复逻辑见 rag.db_client。
+try:
+    from rag.db_client import sanitize_no_proxy_env
+
+    sanitize_no_proxy_env()
+except Exception:  # pragma: no cover - 代理环境变量修复失败绝不阻断启动
+    pass
+
 from contextlib import asynccontextmanager
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
@@ -37,6 +47,7 @@ from app.config import settings
 from app.core.observability import (
     ObservabilityMiddleware,
     http_exception_handler,
+    validation_exception_handler,
     general_exception_handler,
     setup_logging,
 )
@@ -50,11 +61,19 @@ logger = logging.getLogger(__name__)
 async def lifespan(app: FastAPI):
     """启动：初始化 Qdrant 集合 + 探活 LLM（失败仅告警，不阻断启动）"""
     try:
-        from rag.db_client import QdrantManager
-        qm = QdrantManager()
-        qm.init_collection("products")
-        qm.init_collection("citations")
-        logger.info("Qdrant 集合就绪 (products + citations)")
+        from rag.db_client import get_qdrant_manager, is_qdrant_reachable
+
+        # 本地无 Qdrant 时先做 1s TCP 探活，跳过两次大概率超时的 init_collection
+        if not is_qdrant_reachable():
+            logger.warning("Qdrant 端口不可达，跳过集合初始化（检索功能降级，不阻断启动）")
+        else:
+            qm = get_qdrant_manager()
+            products_ok = qm.init_collection("products")
+            citations_ok = qm.init_collection("citations")
+            if products_ok and citations_ok:
+                logger.info("Qdrant 集合就绪 (products + citations)")
+            else:
+                logger.warning("Qdrant 集合初始化未全部成功（检索功能可能降级，不阻断启动）")
     except Exception as e:
         logger.warning(f"Qdrant 初始化失败（不阻断启动）: {e}")
     try:
@@ -97,7 +116,7 @@ app.include_router(fast_path_router)
 from fastapi.exceptions import RequestValidationError, HTTPException
 
 app.add_exception_handler(HTTPException, http_exception_handler)
-app.add_exception_handler(RequestValidationError, http_exception_handler)
+app.add_exception_handler(RequestValidationError, validation_exception_handler)
 app.add_exception_handler(Exception, general_exception_handler)
 
 # 静态服务商品图片（rag/data/images/lining_XXX.jpg）→ /api/v1/images/lining_XXX.jpg

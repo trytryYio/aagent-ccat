@@ -41,6 +41,18 @@ def build_checkpointer():
         logger.info("Redis checkpointer 已禁用，使用 InMemorySaver")
         return InMemorySaver()
 
+    from app.core.redis_utils import is_redis_reachable
+
+    # 启动期 1s TCP 探活（结果缓存）：Redis 不可达时立刻回退内存，
+    # 避免 redis-py 内部重试把 import/启动拖慢数十秒。
+    if not is_redis_reachable(settings.redis_host, settings.redis_port):
+        logger.warning(
+            "Redis %s:%s 不可达，checkpointer 回退到 InMemorySaver",
+            settings.redis_host,
+            settings.redis_port,
+        )
+        return InMemorySaver()
+
     try:
         client = redis.Redis(
             host=settings.redis_host,
@@ -48,7 +60,7 @@ def build_checkpointer():
             db=settings.redis_db,
             password=settings.redis_password or None,
             decode_responses=False,  # 需要 bytes
-            socket_connect_timeout=2,
+            socket_connect_timeout=1,
             socket_timeout=2,
             health_check_interval=30,
         )

@@ -60,6 +60,34 @@ async def http_exception_handler(request: Request, exc):
     return JSONResponse(status_code=status, content=body)
 
 
+async def validation_exception_handler(request: Request, exc):
+    """把 FastAPI 的 RequestValidationError 统一成 422 JSON。
+
+    原实现把 RequestValidationError 交给 http_exception_handler，
+    该 handler 读不到 status_code 就退回 500，导致所有参数校验失败
+    （如缺 body / 缺文件）都错误地返回 500 INTERNAL_ERROR。
+    """
+    from fastapi.encoders import jsonable_encoder
+    from fastapi.responses import JSONResponse
+
+    logger.warning(
+        "validation_error",
+        extra={
+            "request_id": getattr(request.state, "request_id", ""),
+            "status": 422,
+            "detail": jsonable_encoder(exc.errors()),
+        },
+    )
+    return JSONResponse(
+        status_code=422,
+        content={
+            "code": "VALIDATION_ERROR",
+            "message": "请求参数校验失败",
+            "detail": jsonable_encoder(exc.errors()),
+        },
+    )
+
+
 async def general_exception_handler(request: Request, exc):
     """兜底未知异常：隐藏细节返回 JSON，详细堆栈写日志。"""
     import traceback

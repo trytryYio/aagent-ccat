@@ -43,6 +43,7 @@ env/
 *.egg-info/
 dist/
 build/
+node_modules/
 
 # Docker
 data/
