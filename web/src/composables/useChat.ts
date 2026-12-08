@@ -213,6 +213,12 @@ export function useChat() {
     sessionStorage.removeItem('chat_session_id')
     currentImageId = null
     messageCounter = 0
+    // 释放历史消息中的 blob 预览地址，避免长期使用后内存泄漏
+    for (const m of state.messages) {
+      if (m.imageLocalUri && m.imageLocalUri.startsWith('blob:')) {
+        URL.revokeObjectURL(m.imageLocalUri)
+      }
+    }
     state.messages = []
     state.isStreaming = false
     state.currentStreamingMessageId = null

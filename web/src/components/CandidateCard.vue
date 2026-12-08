@@ -2,7 +2,7 @@
 import { ref } from 'vue'
 import type { Candidate } from '../types'
 import CandidateDetail from './CandidateDetail.vue'
-import { resolveImageUrl } from '../utils/image'
+import { resolveImageUrl, useImageFallback } from '../utils/image'
 
 const props = defineProps<{ candidate: Candidate }>()
 const showDetail = ref(false)
@@ -29,6 +29,7 @@ function scorePercent(score: number): number {
         :alt="candidate.title"
         class="w-full h-[124px] object-cover rounded-t-xl"
         loading="lazy"
+        @error="useImageFallback"
       />
       <span
         class="absolute top-0 right-0 px-1.5 py-0.5 text-[11px] font-semibold text-white rounded-bl-lg"

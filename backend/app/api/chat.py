@@ -206,13 +206,20 @@ async def _run_retrieval_only(queue, image_id: str, text: str, completed_steps: 
         path = os.path.join(UPLOAD_DIR, f"{image_id}.jpg")
         if os.path.exists(path):
             with open(path, "rb") as f:
-                vec = embed_image(f.read())
+                raw = f.read()
+            # CLIP 加载+推理是 CPU 密集的同步调用，必须丢到线程池，
+            # 否则会阻塞事件循环（实测首个请求把整个 uvicorn 卡了 13.5 秒）
+            vec = await asyncio.to_thread(embed_image, raw)
             if vec:
-                results = search_by_image(vec, top_k=5, score_threshold=0.0)
+                results = await asyncio.to_thread(
+                    lambda: search_by_image(vec, top_k=5, score_threshold=0.0)
+                )
     if not results and (text or "").strip():
-        tvec = embed_text(text)
+        tvec = await asyncio.to_thread(embed_text, text)
         if tvec:
-            results = search_by_text(tvec, top_k=5, score_threshold=0.0, dedupe_by_spu=True)
+            results = await asyncio.to_thread(
+                lambda: search_by_text(tvec, top_k=5, score_threshold=0.0, dedupe_by_spu=True)
+            )
     await _done("search")
 
     # 3. 结果分档：够相似 / 勉强 / 没结果

@@ -7,6 +7,7 @@ import ClarifySection from './ClarifySection.vue'
 import PipelineProgress from './PipelineProgress.vue'
 import SkeletonCard from './SkeletonCard.vue'
 import { useCardStagger } from '../composables/useGSAP'
+import { useImageFallback } from '../utils/image'
 
 const props = defineProps<{ message: ChatMessage }>()
 const emit = defineEmits<{ clarifySend: [text: string] }>()
@@ -123,6 +124,7 @@ watch(
         :src="message.imageLocalUri"
         alt="用户图片"
         class="w-28 h-28 object-cover rounded-xl mb-1.5"
+        @error="useImageFallback"
       />
 
       <div class="flex gap-2.5" :class="message.role === 'assistant' ? '' : ''">
