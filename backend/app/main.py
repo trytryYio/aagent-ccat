@@ -124,6 +124,11 @@ _PRODUCT_IMAGES_DIR = os.path.join(_PROJECT_ROOT, "rag", "data", "images")
 os.makedirs(_PRODUCT_IMAGES_DIR, exist_ok=True)
 app.mount("/api/v1/images", StaticFiles(directory=_PRODUCT_IMAGES_DIR), name="product_images")
 
+# 用户上传图（upload 接口返回 /data/images/xxx.jpg）也要能直接访问，否则前端预览 404
+_UPLOAD_IMAGES_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "images")
+os.makedirs(_UPLOAD_IMAGES_DIR, exist_ok=True)
+app.mount("/data/images", StaticFiles(directory=_UPLOAD_IMAGES_DIR), name="uploaded_images")
+
 
 if __name__ == "__main__":
     import uvicorn

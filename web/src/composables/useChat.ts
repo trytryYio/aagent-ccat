@@ -138,7 +138,9 @@ export function useChat() {
       }
 
       currentImageId = uploadRes.data.image_id
-      addUserMessage(text ?? '', file.name)
+      // 修复：原来传的是 file.name（纯文件名），气泡 img src 会变成
+      // http://localhost:5173/xxx.jpg 而 404。改用本地 blob 预览 URL。
+      addUserMessage(text ?? '', state.selectedImagePreviewUrl || file.name)
 
       state.isUploading = false
       state.selectedImageFile = null
