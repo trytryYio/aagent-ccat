@@ -170,6 +170,101 @@ _NODE_LABELS = {
 _SKIP_NODES = {"finalize"}
 
 
+async def _run_retrieval_only(queue, image_id: str, text: str, completed_steps: list[str]) -> None:
+    """未配置 LLM 时的降级链路：向量检索 + 模板化回答。
+
+    目的：让「上传图片 → 检索 → 候选卡片 + 文字回答」在没有任何 API Key 的机器上
+    也能完整跑通（本地演示/联调）。一旦配置了 LLM_API_KEY，就会自动走完整 Agent 流程。
+    """
+    from rag.embedding import embed_image, embed_text
+    from rag.image_search import IMAGE_CLARIFY_THRESHOLD, search_by_image
+    from rag.text_retrieval import search_by_text
+
+    async def _step(name: str, status: str) -> None:
+        await queue.put(("pipeline_step", {
+            "step": name,
+            "label": _NODE_LABELS.get(name, name),
+            "status": status,
+            "completed": list(completed_steps),
+        }))
+
+    async def _done(name: str) -> None:
+        if name not in completed_steps:
+            completed_steps.append(name)
+        await _step(name, "done")
+
+    # 1. 意图（无 LLM 时按输入形态判定）
+    await _step("intent_recognition", "running")
+    intent = "find_similar" if image_id else ("ask_product" if (text or "").strip() else "unclear")
+    await _done("intent_recognition")
+    logger.info("[Degraded] intent=%s (no LLM_API_KEY)", intent)
+
+    # 2. 检索
+    await _step("search", "running")
+    results = []
+    if image_id:
+        path = os.path.join(UPLOAD_DIR, f"{image_id}.jpg")
+        if os.path.exists(path):
+            with open(path, "rb") as f:
+                vec = embed_image(f.read())
+            if vec:
+                results = search_by_image(vec, top_k=5, score_threshold=0.0)
+    if not results and (text or "").strip():
+        tvec = embed_text(text)
+        if tvec:
+            results = search_by_text(tvec, top_k=5, score_threshold=0.0, dedupe_by_spu=True)
+    await _done("search")
+
+    # 3. 结果分档：够相似 / 勉强 / 没结果
+    top1 = float(results[0].score) if results else 0.0
+    confident = [r for r in results if float(r.score) >= 0.75]
+    picked = confident if len(confident) >= 3 else results
+    need_clarify = (not results) or top1 < (IMAGE_CLARIFY_THRESHOLD if image_id else 0.5)
+
+    cands = [{
+        "sku_id": r.product_id,
+        "score": round(float(r.score), 4),
+        "title": r.name,
+        "image_url": r.image_url or "",
+        "price": float(r.price or 0.0),
+        "detail_images": r.detail_images or "",
+        "attrs": {"category": r.category, "source": r.source},
+    } for r in picked]
+
+    # 4. 生成（模板化，非 LLM）
+    await _step("generate", "running")
+    if cands:
+        head = cands[0]
+        answer = (
+            f"根据{'图片' if image_id else '你的描述'}为你找到 {len(cands)} 款相近商品。"
+            f"最接近的是「{head['title']}」"
+            f"（¥{head['price']:.0f}，相似度 {head['score']:.3f}）。"
+        )
+        if len(cands) > 1:
+            answer += "另外几款：" + "、".join(f"「{c['title'][:18]}」" for c in cands[1:3]) + "。"
+        if need_clarify:
+            answer += "结果置信度一般，方便的话补充一下预算或使用场景，我可以再筛一轮。"
+    else:
+        answer = "没有找到足够相似的商品，能否补充预算、用途，或再拍一张更清晰的照片？"
+    answer = "（离线演示模式：未配置 LLM_API_KEY，以下为纯向量检索结果）\n" + answer
+
+    for i in range(0, len(answer), 16):
+        await queue.put(("delta_text", {"text": answer[i:i + 16]}))
+        await asyncio.sleep(0.02)
+    await _done("generate")
+
+    # 5. 候选卡片 + 引用（降级模式下 citations 为空）
+    if cands:
+        await queue.put(("candidates", {"candidates": cands}))
+    await queue.put(("citations", {"citations": []}))
+
+    await queue.put(("final", FinalEvent(
+        need_clarify=bool(need_clarify),
+        clarify_question="方便说一下预算和主要用途吗？" if need_clarify else None,
+        usage=UsageInfo(),
+    ).model_dump()))
+
+
 async def _run_flow(
     message_id: str,
     image_id: str,
@@ -183,6 +278,18 @@ async def _run_flow(
 
     # 记录已完成的节点，用于追踪进度
     completed_steps: list[str] = []
+
+    # 未配置 LLM 时走降级链路：纯向量检索 + 模板回答，
+    # 保证「上传图片 → 检索 → 候选卡片 + 文字」在没有 API Key 的机器上也能跑通。
+    if not (settings.llm_api_key or "").strip():
+        try:
+            await _run_retrieval_only(queue, image_id, text, completed_steps)
+        except Exception as e:
+            logger.error("降级检索链路失败: %s", e, exc_info=True)
+            await queue.put(("error", {"message": str(e)}))
+        finally:
+            logger.info("Flow completed for %s (degraded mode)", message_id)
+        return
 
     try:
         # 1. 从四层记忆系统加载初始状态（传入 tenant_id 和前端历史）
