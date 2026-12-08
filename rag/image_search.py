@@ -7,6 +7,12 @@ from qdrant_client.models import Filter, FieldCondition, MatchValue
 # 配置日志
 logger = logging.getLogger(__name__)
 
+# 图像检索的澄清阈值（2026-12-08 实测标定）：
+#   同款图（原图/缩放/JPEG q60/裁剪 94%）CLIP 分数 0.945–1.000；
+#   非鞋图（纯色/噪声/渐变/文字）分数仅 0.545–0.661。
+#   因此 0.75 作为召回门槛可剔除全部负样本；低于 0.85 视为「不够有把握」触发澄清追问。
+IMAGE_CLARIFY_THRESHOLD = 0.85
+
 
 @dataclass
 class SearchResult:
@@ -30,9 +36,10 @@ class SearchResult:
 def search_by_image(
     image_embedding: List[float],
     top_k: int = 10,
-    score_threshold: float = 0.6,
+    score_threshold: float = 0.75,
     category_filter: Optional[str] = None,
     tenant_id: Optional[str] = None,
+    dedupe_by_spu: bool = True,
 ) -> List[SearchResult]:
     """
     以图搜图核心逻辑
@@ -55,21 +62,37 @@ def search_by_image(
     query_filter = Filter(must=filter_conditions) if filter_conditions else None
 
     try:
-        # 执行向量搜索
+        # SKU 级数据里同一双鞋会有多条（颜色/尺码不同），去重时必须多取候选，
+        # 否则 top_k 会被同一 SPU 的多个 SKU 占满（实测未去重时 top-5 只覆盖 1.1 个 SPU）
+        candidate_k = top_k * 8 if dedupe_by_spu else top_k
         search_results = client.query_points(
             collection_name=collection_name,
             query=image_embedding,
             using="image",  # 指定查询 image 向量空间
             query_filter=query_filter,
-            limit=top_k,
+            limit=candidate_k,
             with_payload=True,  # 需要返回商品详细信息
             score_threshold=score_threshold,
         ).points
 
-        # 转换为 SearchResult 列表
+        def _spu_key(payload: dict) -> str:
+            """SPU 去重键：优先 payload.spu_id，其次从 product_id(lining_{spu}_{sku}) 提取。"""
+            spu = str(payload.get("spu_id") or "")
+            if spu:
+                return "spu:" + spu
+            pid = str(payload.get("product_id") or "")
+            parts = pid.split("_")
+            return "spu:" + parts[1] if len(parts) >= 2 else "pid:" + pid
+
+        seen_spu: set[str] = set()
         results = []
         for res in search_results:
             payload = res.payload
+            if dedupe_by_spu:
+                key = _spu_key(payload)
+                if key in seen_spu:
+                    continue
+                seen_spu.add(key)
             results.append(
                 SearchResult(
                     product_id=str(payload.get("product_id", "")),
@@ -80,10 +103,12 @@ def search_by_image(
                     image_url=payload.get("image_url"),
                     score=res.score,
                     source="image",
-                    need_clarify=res.score < 0.6,
+                    need_clarify=res.score < IMAGE_CLARIFY_THRESHOLD,
                     detail_images=payload.get("detail_images", ""),
                 )
             )
+            if len(results) >= top_k:
+                break
 
         logger.info(f"以图搜图完成，找到 {len(results)} 个匹配项")
         return results
