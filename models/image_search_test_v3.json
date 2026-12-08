@@ -1,0 +1,1815 @@
+{
+ "summary": {
+  "sample": 30,
+  "hit_rate": {
+   "resize": 1.0,
+   "jpeg": 1.0,
+   "crop": 1.0
+  },
+  "hit_rate_exact": 1.0,
+  "score_min": {
+   "resize": 0.9716,
+   "jpeg": 0.9611,
+   "crop": 0.945
+  },
+  "top5_spu_unique_avg": 4.8,
+  "top5_spu_unique_avg_jpeg": 4.77,
+  "same_leaf_top5_avg": 2.7,
+  "detail_same_style": {
+   "n": 0,
+   "top1": 0,
+   "top5": 0,
+   "scores": []
+  },
+  "negative_max_score": 0.6606,
+  "negative_hits_at_075": 0,
+  "elapsed_s": 304.8
+ },
+ "cases": [
+  {
+   "spu": "12064509",
+   "leaf": "休闲鞋",
+   "name": "羿星 L2K男子减震回弹经典休闲鞋AGCW147-6",
+   "exact": {
+    "hit": true,
+    "score": 1.0,
+    "n": 5,
+    "top5_spu_unique": 5,
+    "top5": [
+     {
+      "spu": "12064509",
+      "score": 1.0
+     },
+     {
+      "spu": "11917329",
+      "score": 0.9512
+     },
+     {
+      "spu": "12173282",
+      "score": 0.9412
+     },
+     {
+      "spu": "12257317",
+      "score": 0.9386
+     },
+     {
+      "spu": "12232577",
+      "score": 0.9357
+     }
+    ]
+   },
+   "distorted": {
+    "resize": {
+     "hit": true,
+     "score": 0.9912,
+     "n": 5,
+     "same_leaf_top5": 4,
+     "top5_spu_unique": 5
+    },
+    "jpeg": {
+     "hit": true,
+     "score": 0.9994,
+     "n": 5,
+     "same_leaf_top5": 4,
+     "top5_spu_unique": 5
+    },
+    "crop": {
+     "hit": true,
+     "score": 0.9844,
+     "n": 5,
+     "same_leaf_top5": 4,
+     "top5_spu_unique": 5
+    }
+   }
+  },
+  {
+   "spu": "11826194",
+   "leaf": "休闲鞋",
+   "name": "星环2女子反光经典休闲鞋AGCW056-8",
+   "exact": {
+    "hit": true,
+    "score": 1.0,
+    "n": 5,
+    "top5_spu_unique": 5,
+    "top5": [
+     {
+      "spu": "11826194",
+      "score": 1.0
+     },
+     {
+      "spu": "11851084",
+      "score": 0.9096
+     },
+     {
+      "spu": "11675763",
+      "score": 0.9048
+     },
+     {
+      "spu": "11847575",
+      "score": 0.8969
+     },
+     {
+      "spu": "11992796",
+      "score": 0.8957
+     }
+    ]
+   },
+   "distorted": {
+    "resize": {
+     "hit": true,
+     "score": 0.9826,
+     "n": 4,
+     "same_leaf_top5": 3,
+     "top5_spu_unique": 4
+    },
+    "jpeg": {
+     "hit": true,
+     "score": 0.964,
+     "n": 4,
+     "same_leaf_top5": 2,
+     "top5_spu_unique": 4
+    },
+    "crop": {
+     "hit": true,
+     "score": 0.9569,
+     "n": 5,
+     "same_leaf_top5": 3,
+     "top5_spu_unique": 5
+    }
+   }
+  },
+  {
+   "spu": "12214167",
+   "leaf": "休闲鞋",
+   "name": "沙岩暖巢女子加绒保暖反光防泼水中帮经典休闲鞋AGCW318-2",
+   "exact": {
+    "hit": true,
+    "score": 1.0,
+    "n": 5,
+    "top5_spu_unique": 5,
+    "top5": [
+     {
+      "spu": "12214167",
+      "score": 1.0
+     },
+     {
+      "spu": "12220468",
+      "score": 0.9215
+     },
+     {
+      "spu": "12190722",
+      "score": 0.8931
+     },
+     {
+      "spu": "11926330",
+      "score": 0.8739
+     },
+     {
+      "spu": "12218952",
+      "score": 0.8697
+     }
+    ]
+   },
+   "distorted": {
+    "resize": {
+     "hit": true,
+     "score": 0.9853,
+     "n": 5,
+     "same_leaf_top5": 5,
+     "top5_spu_unique": 5
+    },
+    "jpeg": {
+     "hit": true,
+     "score": 0.9961,
+     "n": 5,
+     "same_leaf_top5": 5,
+     "top5_spu_unique": 5
+    },
+    "crop": {
+     "hit": true,
+     "score": 0.9553,
+     "n": 5,
+     "same_leaf_top5": 4,
+     "top5_spu_unique": 5
+    }
+   }
+  },
+  {
+   "spu": "11529971",
+   "leaf": "休闲鞋",
+   "name": "红糖男子减震回弹经典休闲鞋AGCV367-4",
+   "exact": {
+    "hit": true,
+    "score": 1.0,
+    "n": 4,
+    "top5_spu_unique": 4,
+    "top5": [
+     {
+      "spu": "11529971",
+      "score": 1.0
+     },
+     {
+      "spu": "11524570",
+      "score": 0.93
+     },
+     {
+      "spu": "11727716",
+      "score": 0.9188
+     },
+     {
+      "spu": "11992796",
+      "score": 0.9098
+     }
+    ]
+   },
+   "distorted": {
+    "resize": {
+     "hit": true,
+     "score": 0.981,
+     "n": 4,
+     "same_leaf_top5": 4,
+     "top5_spu_unique": 4
+    },
+    "jpeg": {
+     "hit": true,
+     "score": 0.9815,
+     "n": 4,
+     "same_leaf_top5": 4,
+     "top5_spu_unique": 4
+    },
+    "crop": {
+     "hit": true,
+     "score": 0.9784,
+     "n": 4,
+     "same_leaf_top5": 4,
+     "top5_spu_unique": 4
+    }
+   }
+  },
+  {
+   "spu": "12120467",
+   "leaf": "休闲鞋",
+   "name": "红糖 MID女子加绒保暖减震回弹中帮经典休闲鞋AGCW322-1",
+   "exact": {
+    "hit": true,
+    "score": 1.0,
+    "n": 5,
+    "top5_spu_unique": 5,
+    "top5": [
+     {
+      "spu": "12120467",
+      "score": 1.0
+     },
+     {
+      "spu": "12134369",
+      "score": 0.9278
+     },
+     {
+      "spu": "12035074",
+      "score": 0.9244
+     },
+     {
+      "spu": "12145653",
+      "score": 0.9233
+     },
+     {
+      "spu": "11730490",
+      "score": 0.9128
+     }
+    ]
+   },
+   "distorted": {
+    "resize": {
+     "hit": true,
+     "score": 0.9797,
+     "n": 5,
+     "same_leaf_top5": 5,
+     "top5_spu_unique": 5
+    },
+    "jpeg": {
+     "hit": true,
+     "score": 0.9872,
+     "n": 5,
+     "same_leaf_top5": 5,
+     "top5_spu_unique": 5
+    },
+    "crop": {
+     "hit": true,
+     "score": 0.9707,
+     "n": 4,
+     "same_leaf_top5": 4,
+     "top5_spu_unique": 4
+    }
+   }
+  },
+  {
+   "spu": "12233349",
+   "leaf": "跑步鞋",
+   "name": "超影 PRO 龙雀男子轻量高回弹轻质缓震跑鞋ARBW035-2",
+   "exact": {
+    "hit": true,
+    "score": 1.0,
+    "n": 5,
+    "top5_spu_unique": 5,
+    "top5": [
+     {
+      "spu": "12233349",
+      "score": 1.0
+     },
+     {
+      "spu": "12055173",
+      "score": 0.9439
+     },
+     {
+      "spu": "11399581",
+      "score": 0.9302
+     },
+     {
+      "spu": "12129296",
+      "score": 0.9289
+     },
+     {
+      "spu": "12173156",
+      "score": 0.9275
+     }
+    ]
+   },
+   "distorted": {
+    "resize": {
+     "hit": true,
+     "score": 0.9934,
+     "n": 5,
+     "same_leaf_top5": 2,
+     "top5_spu_unique": 5
+    },
+    "jpeg": {
+     "hit": true,
+     "score": 0.9981,
+     "n": 5,
+     "same_leaf_top5": 2,
+     "top5_spu_unique": 5
+    },
+    "crop": {
+     "hit": true,
+     "score": 0.9696,
+     "n": 5,
+     "same_leaf_top5": 3,
+     "top5_spu_unique": 5
+    }
+   }
+  },
+  {
+   "spu": "12072241",
+   "leaf": "跑步鞋",
+   "name": "男大童羚跃减震回弹童跑步鞋YKFW130-1",
+   "exact": {
+    "hit": true,
+    "score": 1.0,
+    "n": 5,
+    "top5_spu_unique": 5,
+    "top5": [
+     {
+      "spu": "12072241",
+      "score": 1.0
+     },
+     {
+      "spu": "12379114",
+      "score": 0.9399
+     },
+     {
+      "spu": "11970533",
+      "score": 0.9369
+     },
+     {
+      "spu": "11726751",
+      "score": 0.9251
+     },
+     {
+      "spu": "12041798",
+      "score": 0.9249
+     }
+    ]
+   },
+   "distorted": {
+    "resize": {
+     "hit": true,
+     "score": 0.9716,
+     "n": 5,
+     "same_leaf_top5": 2,
+     "top5_spu_unique": 5
+    },
+    "jpeg": {
+     "hit": true,
+     "score": 0.9926,
+     "n": 5,
+     "same_leaf_top5": 2,
+     "top5_spu_unique": 5
+    },
+    "crop": {
+     "hit": true,
+     "score": 0.956,
+     "n": 4,
+     "same_leaf_top5": 1,
+     "top5_spu_unique": 4
+    }
+   }
+  },
+  {
+   "spu": "11911189",
+   "leaf": "跑步鞋",
+   "name": "超影 PRO男子䨻丝轻量高回弹轻质缓震跑鞋ARBW003-7",
+   "exact": {
+    "hit": true,
+    "score": 1.0,
+    "n": 5,
+    "top5_spu_unique": 5,
+    "top5": [
+     {
+      "spu": "11911189",
+      "score": 1.0
+     },
+     {
+      "spu": "11999331",
+      "score": 0.9485
+     },
+     {
+      "spu": "12042356",
+      "score": 0.9315
+     },
+     {
+      "spu": "11873453",
+      "score": 0.9276
+     },
+     {
+      "spu": "12164165",
+      "score": 0.9245
+     }
+    ]
+   },
+   "distorted": {
+    "resize": {
+     "hit": true,
+     "score": 0.9719,
+     "n": 5,
+     "same_leaf_top5": 5,
+     "top5_spu_unique": 5
+    },
+    "jpeg": {
+     "hit": true,
+     "score": 0.9846,
+     "n": 5,
+     "same_leaf_top5": 5,
+     "top5_spu_unique": 5
+    },
+    "crop": {
+     "hit": true,
+     "score": 0.9841,
+     "n": 5,
+     "same_leaf_top5": 5,
+     "top5_spu_unique": 5
+    }
+   }
+  },
+  {
+   "spu": "11897780",
+   "leaf": "跑步鞋",
+   "name": "男大童鲲鹏童跑步鞋YKCQ198-65",
+   "exact": {
+    "hit": true,
+    "score": 1.0,
+    "n": 5,
+    "top5_spu_unique": 5,
+    "top5": [
+     {
+      "spu": "11897780",
+      "score": 1.0
+     },
+     {
+      "spu": "11931678",
+      "score": 0.899
+     },
+     {
+      "spu": "11119330",
+      "score": 0.8771
+     },
+     {
+      "spu": "11590996",
+      "score": 0.8739
+     },
+     {
+      "spu": "11954456",
+      "score": 0.8718
+     }
+    ]
+   },
+   "distorted": {
+    "resize": {
+     "hit": true,
+     "score": 0.9896,
+     "n": 5,
+     "same_leaf_top5": 1,
+     "top5_spu_unique": 5
+    },
+    "jpeg": {
+     "hit": true,
+     "score": 0.9965,
+     "n": 5,
+     "same_leaf_top5": 1,
+     "top5_spu_unique": 5
+    },
+    "crop": {
+     "hit": true,
+     "score": 0.9501,
+     "n": 5,
+     "same_leaf_top5": 1,
+     "top5_spu_unique": 5
+    }
+   }
+  },
+  {
+   "spu": "11662171",
+   "leaf": "跑步鞋",
+   "name": "奔霄男子拒水透气支撑稳定越野跑鞋ARNV015-5",
+   "exact": {
+    "hit": true,
+    "score": 1.0,
+    "n": 5,
+    "top5_spu_unique": 5,
+    "top5": [
+     {
+      "spu": "11662171",
+      "score": 1.0
+     },
+     {
+      "spu": "12030356",
+      "score": 0.8847
+     },
+     {
+      "spu": "11576038",
+      "score": 0.884
+     },
+     {
+      "spu": "11920285",
+      "score": 0.8831
+     },
+     {
+      "spu": "11860302",
+      "score": 0.8821
+     }
+    ]
+   },
+   "distorted": {
+    "resize": {
+     "hit": true,
+     "score": 0.987,
+     "n": 5,
+     "same_leaf_top5": 5,
+     "top5_spu_unique": 5
+    },
+    "jpeg": {
+     "hit": true,
+     "score": 0.9902,
+     "n": 5,
+     "same_leaf_top5": 4,
+     "top5_spu_unique": 5
+    },
+    "crop": {
+     "hit": true,
+     "score": 0.963,
+     "n": 5,
+     "same_leaf_top5": 4,
+     "top5_spu_unique": 5
+    }
+   }
+  },
+  {
+   "spu": "12145045",
+   "leaf": "其他",
+   "name": "李宁金标 | 征晖男女同款反光轻量高回弹商务通勤运动经典鞋ALJW013-2",
+   "exact": {
+    "hit": true,
+    "score": 1.0,
+    "n": 3,
+    "top5_spu_unique": 3,
+    "top5": [
+     {
+      "spu": "12145045",
+      "score": 1.0
+     },
+     {
+      "spu": "12041745",
+      "score": 0.9639
+     },
+     {
+      "spu": "11908223",
+      "score": 0.9605
+     }
+    ]
+   },
+   "distorted": {
+    "resize": {
+     "hit": true,
+     "score": 0.9911,
+     "n": 3,
+     "same_leaf_top5": 1,
+     "top5_spu_unique": 3
+    },
+    "jpeg": {
+     "hit": true,
+     "score": 0.9922,
+     "n": 3,
+     "same_leaf_top5": 1,
+     "top5_spu_unique": 3
+    },
+    "crop": {
+     "hit": true,
+     "score": 0.9837,
+     "n": 3,
+     "same_leaf_top5": 1,
+     "top5_spu_unique": 3
+    }
+   }
+  },
+  {
+   "spu": "11961168",
+   "leaf": "其他",
+   "name": "【马龙同款】李宁金标 | 超越男子减震回弹BOA商务通勤潮流运动鞋AZGW361",
+   "exact": {
+    "hit": true,
+    "score": 1.0,
+    "n": 4,
+    "top5_spu_unique": 4,
+    "top5": [
+     {
+      "spu": "11961168",
+      "score": 1.0
+     },
+     {
+      "spu": "12124503",
+      "score": 0.9688
+     },
+     {
+      "spu": "12145036",
+      "score": 0.94
+     },
+     {
+      "spu": "11854105",
+      "score": 0.9381
+     }
+    ]
+   },
+   "distorted": {
+    "resize": {
+     "hit": true,
+     "score": 0.9922,
+     "n": 4,
+     "same_leaf_top5": 2,
+     "top5_spu_unique": 4
+    },
+    "jpeg": {
+     "hit": true,
+     "score": 0.992,
+     "n": 4,
+     "same_leaf_top5": 2,
+     "top5_spu_unique": 4
+    },
+    "crop": {
+     "hit": true,
+     "score": 0.9808,
+     "n": 4,
+     "same_leaf_top5": 3,
+     "top5_spu_unique": 4
+    }
+   }
+  },
+  {
+   "spu": "11828838",
+   "leaf": "其他",
+   "name": "中国李宁男女同款轻量高回弹潮流运动鞋AZGV239-2",
+   "exact": {
+    "hit": true,
+    "score": 1.0,
+    "n": 5,
+    "top5_spu_unique": 5,
+    "top5": [
+     {
+      "spu": "11828838",
+      "score": 1.0
+     },
+     {
+      "spu": "12382404",
+      "score": 0.9633
+     },
+     {
+      "spu": "12181804",
+      "score": 0.8967
+     },
+     {
+      "spu": "12223446",
+      "score": 0.8842
+     },
+     {
+      "spu": "12178591",
+      "score": 0.8747
+     }
+    ]
+   },
+   "distorted": {
+    "resize": {
+     "hit": true,
+     "score": 0.9912,
+     "n": 5,
+     "same_leaf_top5": 2,
+     "top5_spu_unique": 5
+    },
+    "jpeg": {
+     "hit": true,
+     "score": 0.9893,
+     "n": 5,
+     "same_leaf_top5": 2,
+     "top5_spu_unique": 5
+    },
+    "crop": {
+     "hit": true,
+     "score": 0.9805,
+     "n": 5,
+     "same_leaf_top5": 2,
+     "top5_spu_unique": 5
+    }
+   }
+  },
+  {
+   "spu": "12129309",
+   "leaf": "其他",
+   "name": "LI-NING 1990 娑影 女子 运动时尚鞋 ALFW012-6",
+   "exact": {
+    "hit": true,
+    "score": 1.0,
+    "n": 5,
+    "top5_spu_unique": 5,
+    "top5": [
+     {
+      "spu": "12129309",
+      "score": 1.0
+     },
+     {
+      "spu": "12070598",
+      "score": 0.9354
+     },
+     {
+      "spu": "12072241",
+      "score": 0.9145
+     },
+     {
+      "spu": "11549992",
+      "score": 0.9127
+     },
+     {
+      "spu": "12257467",
+      "score": 0.9085
+     }
+    ]
+   },
+   "distorted": {
+    "resize": {
+     "hit": true,
+     "score": 0.9954,
+     "n": 5,
+     "same_leaf_top5": 3,
+     "top5_spu_unique": 5
+    },
+    "jpeg": {
+     "hit": true,
+     "score": 0.9944,
+     "n": 5,
+     "same_leaf_top5": 3,
+     "top5_spu_unique": 5
+    },
+    "crop": {
+     "hit": true,
+     "score": 0.9859,
+     "n": 5,
+     "same_leaf_top5": 2,
+     "top5_spu_unique": 5
+    }
+   }
+  },
+  {
+   "spu": "12070598",
+   "leaf": "其他",
+   "name": "LI-NING 1990观岚女子支撑稳定运动时尚鞋ALFW036-1",
+   "exact": {
+    "hit": true,
+    "score": 1.0,
+    "n": 5,
+    "top5_spu_unique": 5,
+    "top5": [
+     {
+      "spu": "12070598",
+      "score": 1.0
+     },
+     {
+      "spu": "12257467",
+      "score": 0.9386
+     },
+     {
+      "spu": "12129309",
+      "score": 0.9354
+     },
+     {
+      "spu": "11549992",
+      "score": 0.9343
+     },
+     {
+      "spu": "12178360",
+      "score": 0.9276
+     }
+    ]
+   },
+   "distorted": {
+    "resize": {
+     "hit": true,
+     "score": 0.9897,
+     "n": 5,
+     "same_leaf_top5": 4,
+     "top5_spu_unique": 5
+    },
+    "jpeg": {
+     "hit": true,
+     "score": 0.9969,
+     "n": 5,
+     "same_leaf_top5": 3,
+     "top5_spu_unique": 5
+    },
+    "crop": {
+     "hit": true,
+     "score": 0.9866,
+     "n": 5,
+     "same_leaf_top5": 4,
+     "top5_spu_unique": 5
+    }
+   }
+  },
+  {
+   "spu": "12173440",
+   "leaf": "篮球鞋",
+   "name": "音速12男子轻量高回弹篮球专业比赛鞋ABAU019-55",
+   "exact": {
+    "hit": true,
+    "score": 1.0,
+    "n": 5,
+    "top5_spu_unique": 5,
+    "top5": [
+     {
+      "spu": "12173440",
+      "score": 1.0
+     },
+     {
+      "spu": "12239007",
+      "score": 0.9396
+     },
+     {
+      "spu": "11956270",
+      "score": 0.9259
+     },
+     {
+      "spu": "11961252",
+      "score": 0.9188
+     },
+     {
+      "spu": "12138992",
+      "score": 0.8964
+     }
+    ]
+   },
+   "distorted": {
+    "resize": {
+     "hit": true,
+     "score": 0.9893,
+     "n": 5,
+     "same_leaf_top5": 2,
+     "top5_spu_unique": 5
+    },
+    "jpeg": {
+     "hit": true,
+     "score": 0.9954,
+     "n": 5,
+     "same_leaf_top5": 2,
+     "top5_spu_unique": 5
+    },
+    "crop": {
+     "hit": true,
+     "score": 0.9675,
+     "n": 5,
+     "same_leaf_top5": 2,
+     "top5_spu_unique": 5
+    }
+   }
+  },
+  {
+   "spu": "12231070",
+   "leaf": "篮球鞋",
+   "name": "李宁巴特勒4代 库里时刻系列JB4男子篮球专业比赛鞋ABAV089-N21",
+   "exact": {
+    "hit": true,
+    "score": 1.0,
+    "n": 5,
+    "top5_spu_unique": 5,
+    "top5": [
+     {
+      "spu": "12231070",
+      "score": 1.0
+     },
+     {
+      "spu": "12204692",
+      "score": 0.9574
+     },
+     {
+      "spu": "12004390",
+      "score": 0.8871
+     },
+     {
+      "spu": "12231692",
+      "score": 0.8828
+     },
+     {
+      "spu": "11735666",
+      "score": 0.8816
+     }
+    ]
+   },
+   "distorted": {
+    "resize": {
+     "hit": true,
+     "score": 0.9856,
+     "n": 5,
+     "same_leaf_top5": 2,
+     "top5_spu_unique": 5
+    },
+    "jpeg": {
+     "hit": true,
+     "score": 0.9897,
+     "n": 5,
+     "same_leaf_top5": 2,
+     "top5_spu_unique": 5
+    },
+    "crop": {
+     "hit": true,
+     "score": 0.9728,
+     "n": 5,
+     "same_leaf_top5": 4,
+     "top5_spu_unique": 5
+    }
+   }
+  },
+  {
+   "spu": "12250121",
+   "leaf": "篮球鞋",
+   "name": "空袭13男子轻量高回弹篮球专业比赛鞋ABAW051-1",
+   "exact": {
+    "hit": true,
+    "score": 1.0,
+    "n": 5,
+    "top5_spu_unique": 5,
+    "top5": [
+     {
+      "spu": "12250121",
+      "score": 1.0
+     },
+     {
+      "spu": "11825932",
+      "score": 0.8596
+     },
+     {
+      "spu": "12045304",
+      "score": 0.8557
+     },
+     {
+      "spu": "11919010",
+      "score": 0.8554
+     },
+     {
+      "spu": "12174275",
+      "score": 0.8496
+     }
+    ]
+   },
+   "distorted": {
+    "resize": {
+     "hit": true,
+     "score": 0.9887,
+     "n": 5,
+     "same_leaf_top5": 1,
+     "top5_spu_unique": 5
+    },
+    "jpeg": {
+     "hit": true,
+     "score": 0.9829,
+     "n": 5,
+     "same_leaf_top5": 1,
+     "top5_spu_unique": 5
+    },
+    "crop": {
+     "hit": true,
+     "score": 0.9717,
+     "n": 5,
+     "same_leaf_top5": 2,
+     "top5_spu_unique": 5
+    }
+   }
+  },
+  {
+   "spu": "12255065",
+   "leaf": "篮球鞋",
+   "name": "反伍BADFIVE暴风11 SE男子轻量高回弹篮球外场鞋ABFW025-1",
+   "exact": {
+    "hit": true,
+    "score": 1.0,
+    "n": 5,
+    "top5_spu_unique": 5,
+    "top5": [
+     {
+      "spu": "12255065",
+      "score": 1.0
+     },
+     {
+      "spu": "11909763",
+      "score": 0.9016
+     },
+     {
+      "spu": "11902105",
+      "score": 0.8992
+     },
+     {
+      "spu": "11920996",
+      "score": 0.891
+     },
+     {
+      "spu": "11999072",
+      "score": 0.8885
+     }
+    ]
+   },
+   "distorted": {
+    "resize": {
+     "hit": true,
+     "score": 0.9851,
+     "n": 4,
+     "same_leaf_top5": 4,
+     "top5_spu_unique": 4
+    },
+    "jpeg": {
+     "hit": true,
+     "score": 0.9869,
+     "n": 5,
+     "same_leaf_top5": 4,
+     "top5_spu_unique": 5
+    },
+    "crop": {
+     "hit": true,
+     "score": 0.9716,
+     "n": 5,
+     "same_leaf_top5": 4,
+     "top5_spu_unique": 5
+    }
+   }
+  },
+  {
+   "spu": "12239007",
+   "leaf": "篮球鞋",
+   "name": "音速12 v2男子轻量高回弹篮球专业比赛鞋ABAU027-55",
+   "exact": {
+    "hit": true,
+    "score": 1.0,
+    "n": 5,
+    "top5_spu_unique": 5,
+    "top5": [
+     {
+      "spu": "12239007",
+      "score": 1.0
+     },
+     {
+      "spu": "12173440",
+      "score": 0.9396
+     },
+     {
+      "spu": "11961252",
+      "score": 0.9227
+     },
+     {
+      "spu": "12140037",
+      "score": 0.9215
+     },
+     {
+      "spu": "11931701",
+      "score": 0.9161
+     }
+    ]
+   },
+   "distorted": {
+    "resize": {
+     "hit": true,
+     "score": 0.9876,
+     "n": 5,
+     "same_leaf_top5": 2,
+     "top5_spu_unique": 5
+    },
+    "jpeg": {
+     "hit": true,
+     "score": 0.9992,
+     "n": 5,
+     "same_leaf_top5": 2,
+     "top5_spu_unique": 5
+    },
+    "crop": {
+     "hit": true,
+     "score": 0.9882,
+     "n": 5,
+     "same_leaf_top5": 3,
+     "top5_spu_unique": 5
+    }
+   }
+  },
+  {
+   "spu": "11927241",
+   "leaf": "户外鞋",
+   "name": "李宁户外CF溯｜浔景男女同款透气减震回弹户外凉鞋AGHW003-1",
+   "exact": {
+    "hit": true,
+    "score": 1.0,
+    "n": 4,
+    "top5_spu_unique": 4,
+    "top5": [
+     {
+      "spu": "11927241",
+      "score": 1.0
+     },
+     {
+      "spu": "11846344",
+      "score": 0.8775
+     },
+     {
+      "spu": "11832704",
+      "score": 0.8614
+     },
+     {
+      "spu": "12231692",
+      "score": 0.8555
+     }
+    ]
+   },
+   "distorted": {
+    "resize": {
+     "hit": true,
+     "score": 0.976,
+     "n": 4,
+     "same_leaf_top5": 2,
+     "top5_spu_unique": 4
+    },
+    "jpeg": {
+     "hit": true,
+     "score": 0.9682,
+     "n": 4,
+     "same_leaf_top5": 2,
+     "top5_spu_unique": 4
+    },
+    "crop": {
+     "hit": true,
+     "score": 0.9747,
+     "n": 4,
+     "same_leaf_top5": 3,
+     "top5_spu_unique": 4
+    }
+   }
+  },
+  {
+   "spu": "12174095",
+   "leaf": "户外鞋",
+   "name": "男大童云顶 超高帮长绒棉鞋童户外鞋YKEW038-31",
+   "exact": {
+    "hit": true,
+    "score": 1.0,
+    "n": 5,
+    "top5_spu_unique": 5,
+    "top5": [
+     {
+      "spu": "12174095",
+      "score": 1.0
+     },
+     {
+      "spu": "12186761",
+      "score": 0.88
+     },
+     {
+      "spu": "12125858",
+      "score": 0.8785
+     },
+     {
+      "spu": "12186218",
+      "score": 0.8694
+     },
+     {
+      "spu": "12174172",
+      "score": 0.8645
+     }
+    ]
+   },
+   "distorted": {
+    "resize": {
+     "hit": true,
+     "score": 0.9928,
+     "n": 5,
+     "same_leaf_top5": 1,
+     "top5_spu_unique": 5
+    },
+    "jpeg": {
+     "hit": true,
+     "score": 0.9988,
+     "n": 5,
+     "same_leaf_top5": 1,
+     "top5_spu_unique": 5
+    },
+    "crop": {
+     "hit": true,
+     "score": 0.9715,
+     "n": 5,
+     "same_leaf_top5": 1,
+     "top5_spu_unique": 5
+    }
+   }
+  },
+  {
+   "spu": "12004171",
+   "leaf": "户外鞋",
+   "name": "李宁户外CF溯｜林韵2男子减震回弹户外休闲鞋AHCW087-1",
+   "exact": {
+    "hit": true,
+    "score": 1.0,
+    "n": 5,
+    "top5_spu_unique": 5,
+    "top5": [
+     {
+      "spu": "12004171",
+      "score": 1.0
+     },
+     {
+      "spu": "11987968",
+      "score": 0.9115
+     },
+     {
+      "spu": "12139451",
+      "score": 0.9095
+     },
+     {
+      "spu": "11832704",
+      "score": 0.9045
+     },
+     {
+      "spu": "12134405",
+      "score": 0.9028
+     }
+    ]
+   },
+   "distorted": {
+    "resize": {
+     "hit": true,
+     "score": 0.9851,
+     "n": 5,
+     "same_leaf_top5": 3,
+     "top5_spu_unique": 5
+    },
+    "jpeg": {
+     "hit": true,
+     "score": 0.9611,
+     "n": 5,
+     "same_leaf_top5": 2,
+     "top5_spu_unique": 5
+    },
+    "crop": {
+     "hit": true,
+     "score": 0.9521,
+     "n": 5,
+     "same_leaf_top5": 3,
+     "top5_spu_unique": 5
+    }
+   }
+  },
+  {
+   "spu": "12174116",
+   "leaf": "户外鞋",
+   "name": "男大童纵横 HIGH加绒鞋童户外鞋YKEW030-21",
+   "exact": {
+    "hit": true,
+    "score": 1.0,
+    "n": 5,
+    "top5_spu_unique": 5,
+    "top5": [
+     {
+      "spu": "12174116",
+      "score": 1.0
+     },
+     {
+      "spu": "11896513",
+      "score": 0.9093
+     },
+     {
+      "spu": "12377433",
+      "score": 0.9065
+     },
+     {
+      "spu": "12173282",
+      "score": 0.9042
+     },
+     {
+      "spu": "11917185",
+      "score": 0.9008
+     }
+    ]
+   },
+   "distorted": {
+    "resize": {
+     "hit": true,
+     "score": 0.9931,
+     "n": 5,
+     "same_leaf_top5": 1,
+     "top5_spu_unique": 5
+    },
+    "jpeg": {
+     "hit": true,
+     "score": 0.9972,
+     "n": 5,
+     "same_leaf_top5": 1,
+     "top5_spu_unique": 5
+    },
+    "crop": {
+     "hit": true,
+     "score": 0.9725,
+     "n": 5,
+     "same_leaf_top5": 2,
+     "top5_spu_unique": 5
+    }
+   }
+  },
+  {
+   "spu": "12185047",
+   "leaf": "户外鞋",
+   "name": "男大童登峰 HIGH加绒保暖防泼水中帮轻暖绒棉鞋童户外鞋YKEW036-11",
+   "exact": {
+    "hit": true,
+    "score": 1.0,
+    "n": 5,
+    "top5_spu_unique": 5,
+    "top5": [
+     {
+      "spu": "12185047",
+      "score": 1.0
+     },
+     {
+      "spu": "12077074",
+      "score": 0.925
+     },
+     {
+      "spu": "12179009",
+      "score": 0.9157
+     },
+     {
+      "spu": "11864775",
+      "score": 0.9054
+     },
+     {
+      "spu": "12343275",
+      "score": 0.8958
+     }
+    ]
+   },
+   "distorted": {
+    "resize": {
+     "hit": true,
+     "score": 0.9905,
+     "n": 5,
+     "same_leaf_top5": 2,
+     "top5_spu_unique": 5
+    },
+    "jpeg": {
+     "hit": true,
+     "score": 0.995,
+     "n": 5,
+     "same_leaf_top5": 2,
+     "top5_spu_unique": 5
+    },
+    "crop": {
+     "hit": true,
+     "score": 0.974,
+     "n": 5,
+     "same_leaf_top5": 3,
+     "top5_spu_unique": 5
+    }
+   }
+  },
+  {
+   "spu": "11896955",
+   "leaf": "足球鞋",
+   "name": "女小大童短草地足球鞋YSFV006-4",
+   "exact": {
+    "hit": true,
+    "score": 1.0,
+    "n": 5,
+    "top5_spu_unique": 5,
+    "top5": [
+     {
+      "spu": "11896955",
+      "score": 1.0
+     },
+     {
+      "spu": "11901961",
+      "score": 0.9278
+     },
+     {
+      "spu": "12055064",
+      "score": 0.8799
+     },
+     {
+      "spu": "11538017",
+      "score": 0.8759
+     },
+     {
+      "spu": "11730022",
+      "score": 0.866
+     }
+    ]
+   },
+   "distorted": {
+    "resize": {
+     "hit": true,
+     "score": 0.9979,
+     "n": 5,
+     "same_leaf_top5": 2,
+     "top5_spu_unique": 5
+    },
+    "jpeg": {
+     "hit": true,
+     "score": 0.9997,
+     "n": 5,
+     "same_leaf_top5": 2,
+     "top5_spu_unique": 5
+    },
+    "crop": {
+     "hit": true,
+     "score": 0.9747,
+     "n": 5,
+     "same_leaf_top5": 2,
+     "top5_spu_unique": 5
+    }
+   }
+  },
+  {
+   "spu": "11881129",
+   "leaf": "足球鞋",
+   "name": "男大童锋锐1 TF YOUNG回弹支撑稳定童足球鞋YKGW040-3",
+   "exact": {
+    "hit": true,
+    "score": 1.0,
+    "n": 5,
+    "top5_spu_unique": 5,
+    "top5": [
+     {
+      "spu": "11881129",
+      "score": 1.0
+     },
+     {
+      "spu": "11874995",
+      "score": 0.982
+     },
+     {
+      "spu": "11848402",
+      "score": 0.9763
+     },
+     {
+      "spu": "11828548",
+      "score": 0.9733
+     },
+     {
+      "spu": "11847520",
+      "score": 0.9699
+     }
+    ]
+   },
+   "distorted": {
+    "resize": {
+     "hit": true,
+     "score": 0.9919,
+     "n": 5,
+     "same_leaf_top5": 5,
+     "top5_spu_unique": 5
+    },
+    "jpeg": {
+     "hit": true,
+     "score": 0.9881,
+     "n": 5,
+     "same_leaf_top5": 5,
+     "top5_spu_unique": 5
+    },
+    "crop": {
+     "hit": true,
+     "score": 0.9735,
+     "n": 5,
+     "same_leaf_top5": 5,
+     "top5_spu_unique": 5
+    }
+   }
+  },
+  {
+   "spu": "11828512",
+   "leaf": "足球鞋",
+   "name": "男女同款回弹支撑稳定碎钉足球训练鞋YSTV011-5",
+   "exact": {
+    "hit": true,
+    "score": 1.0,
+    "n": 4,
+    "top5_spu_unique": 4,
+    "top5": [
+     {
+      "spu": "11828512",
+      "score": 1.0
+     },
+     {
+      "spu": "11848310",
+      "score": 0.9867
+     },
+     {
+      "spu": "11853254",
+      "score": 0.9743
+     },
+     {
+      "spu": "11949337",
+      "score": 0.965
+     }
+    ]
+   },
+   "distorted": {
+    "resize": {
+     "hit": true,
+     "score": 0.9923,
+     "n": 4,
+     "same_leaf_top5": 4,
+     "top5_spu_unique": 4
+    },
+    "jpeg": {
+     "hit": true,
+     "score": 0.9887,
+     "n": 4,
+     "same_leaf_top5": 4,
+     "top5_spu_unique": 4
+    },
+    "crop": {
+     "hit": true,
+     "score": 0.9868,
+     "n": 4,
+     "same_leaf_top5": 4,
+     "top5_spu_unique": 4
+    }
+   }
+  },
+  {
+   "spu": "11828440",
+   "leaf": "足球鞋",
+   "name": "锋锐PRO MG LOW男女同款减震回弹短草地足球鞋YSFV037-2",
+   "exact": {
+    "hit": true,
+    "score": 1.0,
+    "n": 5,
+    "top5_spu_unique": 5,
+    "top5": [
+     {
+      "spu": "11828440",
+      "score": 1.0
+     },
+     {
+      "spu": "11853262",
+      "score": 0.9388
+     },
+     {
+      "spu": "11853468",
+      "score": 0.8376
+     },
+     {
+      "spu": "9156783",
+      "score": 0.8006
+     },
+     {
+      "spu": "11852544",
+      "score": 0.798
+     }
+    ]
+   },
+   "distorted": {
+    "resize": {
+     "hit": true,
+     "score": 0.9902,
+     "n": 4,
+     "same_leaf_top5": 4,
+     "top5_spu_unique": 4
+    },
+    "jpeg": {
+     "hit": true,
+     "score": 0.9818,
+     "n": 5,
+     "same_leaf_top5": 4,
+     "top5_spu_unique": 5
+    },
+    "crop": {
+     "hit": true,
+     "score": 0.945,
+     "n": 4,
+     "same_leaf_top5": 4,
+     "top5_spu_unique": 4
+    }
+   }
+  },
+  {
+   "spu": "11936195",
+   "leaf": "足球鞋",
+   "name": "男大童锦3 MG YOUNG童足球鞋YKGW056-3",
+   "exact": {
+    "hit": true,
+    "score": 1.0,
+    "n": 5,
+    "top5_spu_unique": 5,
+    "top5": [
+     {
+      "spu": "11936195",
+      "score": 1.0
+     },
+     {
+      "spu": "11935652",
+      "score": 0.9899
+     },
+     {
+      "spu": "12366252",
+      "score": 0.8844
+     },
+     {
+      "spu": "11852544",
+      "score": 0.8835
+     },
+     {
+      "spu": "11945807",
+      "score": 0.877
+     }
+    ]
+   },
+   "distorted": {
+    "resize": {
+     "hit": true,
+     "score": 0.9845,
+     "n": 5,
+     "same_leaf_top5": 3,
+     "top5_spu_unique": 5
+    },
+    "jpeg": {
+     "hit": true,
+     "score": 0.985,
+     "n": 5,
+     "same_leaf_top5": 2,
+     "top5_spu_unique": 5
+    },
+    "crop": {
+     "hit": true,
+     "score": 0.9752,
+     "n": 5,
+     "same_leaf_top5": 4,
+     "top5_spu_unique": 5
+    }
+   }
+  }
+ ],
+ "negatives": [
+  {
+   "case": "solid_red",
+   "hits_at_075": 0,
+   "top1_raw": 0.6606
+  },
+  {
+   "case": "solid_white",
+   "hits_at_075": 0,
+   "top1_raw": 0.6363
+  },
+  {
+   "case": "noise",
+   "hits_at_075": 0,
+   "top1_raw": 0.5453
+  },
+  {
+   "case": "gradient",
+   "hits_at_075": 0,
+   "top1_raw": 0.6217
+  },
+  {
+   "case": "text_logo",
+   "hits_at_075": 0,
+   "top1_raw": 0.6256
+  }
+ ],
+ "detail_cases": [],
+ "hybrid": [
+  {
+   "image_leaf": "篮球鞋",
+   "query": "篮球鞋",
+   "top5_spu_unique": 4,
+   "same_leaf": 4,
+   "top5": [
+    {
+     "spu": "10966329",
+     "leaf": "篮球鞋",
+     "score": 0.01639
+    },
+    {
+     "spu": "11908201",
+     "leaf": "篮球鞋",
+     "score": 0.01639
+    },
+    {
+     "spu": "11644613",
+     "leaf": "其他",
+     "score": 0.01613
+    },
+    {
+     "spu": "11908201",
+     "leaf": "篮球鞋",
+     "score": 0.01613
+    },
+    {
+     "spu": "12174334",
+     "leaf": "篮球鞋",
+     "score": 0.01587
+    }
+   ]
+  },
+  {
+   "image_leaf": "羽毛球鞋",
+   "query": "羽毛球鞋",
+   "top5_spu_unique": 4,
+   "same_leaf": 3,
+   "top5": [
+    {
+     "spu": "10346328",
+     "leaf": "羽毛球鞋",
+     "score": 0.01639
+    },
+    {
+     "spu": "11726751",
+     "leaf": "羽毛球鞋",
+     "score": 0.01639
+    },
+    {
+     "spu": "11868131",
+     "leaf": "篮球鞋",
+     "score": 0.01613
+    },
+    {
+     "spu": "11726751",
+     "leaf": "羽毛球鞋",
+     "score": 0.01613
+    },
+    {
+     "spu": "11564072",
+     "leaf": "跑步鞋",
+     "score": 0.01587
+    }
+   ]
+  },
+  {
+   "image_leaf": "跑步鞋",
+   "query": "跑鞋",
+   "top5_spu_unique": 5,
+   "same_leaf": 4,
+   "top5": [
+    {
+     "spu": "11353115",
+     "leaf": "跑步鞋",
+     "score": 0.01639
+    },
+    {
+     "spu": "11356948",
+     "leaf": "跑步鞋",
+     "score": 0.01639
+    },
+    {
+     "spu": "11735666",
+     "leaf": "篮球鞋",
+     "score": 0.01613
+    },
+    {
+     "spu": "12045720",
+     "leaf": "跑步鞋",
+     "score": 0.01613
+    },
+    {
+     "spu": "12178293",
+     "leaf": "跑步鞋",
+     "score": 0.01587
+    }
+   ]
+  }
+ ]
+}

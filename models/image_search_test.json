@@ -1,0 +1,458 @@
+{
+ "sample": 5,
+ "by_leaf": {
+  "": 1121
+ },
+ "cases": [
+  {
+   "spu": "12268485",
+   "name": "飞电7 ELITE男女同款䨻丝反光轻量高回弹竞速比赛跑鞋ARMX003-1",
+   "leaf": "",
+   "exact_top1": {
+    "spu": "lining_12268485_12263508",
+    "score": 1.0,
+    "hit": true
+   },
+   "exact_top5": [
+    {
+     "pid": "lining_12268485_12263508",
+     "score": 1.0,
+     "name": "飞电7 ELITE男女同款䨻丝反光轻量高回弹竞速"
+    },
+    {
+     "pid": "lining_12268485_12263507",
+     "score": 1.0,
+     "name": "飞电7 ELITE男女同款䨻丝反光轻量高回弹竞速"
+    },
+    {
+     "pid": "lining_12268485_12263509",
+     "score": 1.0,
+     "name": "飞电7 ELITE男女同款䨻丝反光轻量高回弹竞速"
+    },
+    {
+     "pid": "lining_12268485_12263512",
+     "score": 1.0,
+     "name": "飞电7 ELITE男女同款䨻丝反光轻量高回弹竞速"
+    },
+    {
+     "pid": "lining_12268485_12263511",
+     "score": 1.0,
+     "name": "飞电7 ELITE男女同款䨻丝反光轻量高回弹竞速"
+    }
+   ],
+   "distorted": {
+    "resize": {
+     "top1_spu": "lining_12268485_12263508",
+     "score": 0.9585,
+     "hit": true,
+     "same_leaf_in_top5": 5
+    },
+    "jpeg": {
+     "top1_spu": "lining_12268485_12263508",
+     "score": 0.9948,
+     "hit": true,
+     "same_leaf_in_top5": 5
+    },
+    "crop": {
+     "top1_spu": "lining_12268485_12263508",
+     "score": 0.9689,
+     "hit": true,
+     "same_leaf_in_top5": 5
+    }
+   },
+   "gap": 0.0
+  },
+  {
+   "spu": "11863783",
+   "name": "越影5 PRO女子反光轻量高回弹缓震保护跑鞋ARHW002-10",
+   "leaf": "",
+   "exact_top1": {
+    "spu": "lining_11863783_11863786",
+    "score": 1.0,
+    "hit": true
+   },
+   "exact_top5": [
+    {
+     "pid": "lining_11863783_11863786",
+     "score": 1.0,
+     "name": "越影5 PRO女子反光轻量高回弹缓震保护跑鞋AR"
+    },
+    {
+     "pid": "lining_11863783_11858781",
+     "score": 1.0,
+     "name": "越影5 PRO女子反光轻量高回弹缓震保护跑鞋AR"
+    },
+    {
+     "pid": "lining_11863783_11858782",
+     "score": 1.0,
+     "name": "越影5 PRO女子反光轻量高回弹缓震保护跑鞋AR"
+    },
+    {
+     "pid": "lining_11863783_11863785",
+     "score": 1.0,
+     "name": "越影5 PRO女子反光轻量高回弹缓震保护跑鞋AR"
+    },
+    {
+     "pid": "lining_11863783_11863784",
+     "score": 1.0,
+     "name": "越影5 PRO女子反光轻量高回弹缓震保护跑鞋AR"
+    }
+   ],
+   "distorted": {
+    "resize": {
+     "top1_spu": "lining_11863783_11863786",
+     "score": 0.9892,
+     "hit": true,
+     "same_leaf_in_top5": 5
+    },
+    "jpeg": {
+     "top1_spu": "lining_11863783_11863786",
+     "score": 0.9966,
+     "hit": true,
+     "same_leaf_in_top5": 5
+    },
+    "crop": {
+     "top1_spu": "lining_11863783_11863786",
+     "score": 0.9741,
+     "hit": true,
+     "same_leaf_in_top5": 5
+    }
+   },
+   "gap": 0.0
+  },
+  {
+   "spu": "11453446",
+   "name": "赤兔8女子反光轻量竞速训练跑鞋ARPV004-5",
+   "leaf": "",
+   "exact_top1": {
+    "spu": "lining_11453446_11453448",
+    "score": 1.0,
+    "hit": true
+   },
+   "exact_top5": [
+    {
+     "pid": "lining_11453446_11453448",
+     "score": 1.0,
+     "name": "赤兔8女子反光轻量竞速训练跑鞋ARPV004-5"
+    },
+    {
+     "pid": "lining_11453446_11456468",
+     "score": 1.0,
+     "name": "赤兔8女子反光轻量竞速训练跑鞋ARPV004-5"
+    },
+    {
+     "pid": "lining_11453446_11456469",
+     "score": 1.0,
+     "name": "赤兔8女子反光轻量竞速训练跑鞋ARPV004-5"
+    },
+    {
+     "pid": "lining_11453446_11453447",
+     "score": 1.0,
+     "name": "赤兔8女子反光轻量竞速训练跑鞋ARPV004-5"
+    },
+    {
+     "pid": "lining_11453446_11453450",
+     "score": 1.0,
+     "name": "赤兔8女子反光轻量竞速训练跑鞋ARPV004-5"
+    }
+   ],
+   "distorted": {
+    "resize": {
+     "top1_spu": "lining_11453446_11453448",
+     "score": 0.9906,
+     "hit": true,
+     "same_leaf_in_top5": 5
+    },
+    "jpeg": {
+     "top1_spu": "lining_11453446_11453448",
+     "score": 0.9992,
+     "hit": true,
+     "same_leaf_in_top5": 5
+    },
+    "crop": {
+     "top1_spu": "lining_11453446_11453448",
+     "score": 0.9822,
+     "hit": true,
+     "same_leaf_in_top5": 5
+    }
+   },
+   "gap": 0.0
+  },
+  {
+   "spu": "8550622",
+   "name": "女大童减震回弹童休闲鞋YKCS096-66",
+   "leaf": "",
+   "exact_top1": {
+    "spu": "lining_8550622_8555497",
+    "score": 1.0,
+    "hit": true
+   },
+   "exact_top5": [
+    {
+     "pid": "lining_8550622_8555497",
+     "score": 1.0,
+     "name": "女大童减震回弹童休闲鞋YKCS096-66"
+    },
+    {
+     "pid": "lining_12065744_12062720",
+     "score": 0.8393,
+     "name": "LI-NING 1990信步女子运动时尚鞋ALF"
+    },
+    {
+     "pid": "lining_12065744_12062719",
+     "score": 0.8393,
+     "name": "LI-NING 1990信步女子运动时尚鞋ALF"
+    },
+    {
+     "pid": "lining_12065744_12065747",
+     "score": 0.8393,
+     "name": "LI-NING 1990信步女子运动时尚鞋ALF"
+    },
+    {
+     "pid": "lining_11570842_11570846",
+     "score": 0.7839,
+     "name": "【肖战同款】LI-NING 1990徜徉男子轻量"
+    }
+   ],
+   "distorted": {
+    "resize": {
+     "top1_spu": "lining_8550622_8555497",
+     "score": 0.9916,
+     "hit": true,
+     "same_leaf_in_top5": 5
+    },
+    "jpeg": {
+     "top1_spu": "lining_8550622_8555497",
+     "score": 0.9882,
+     "hit": true,
+     "same_leaf_in_top5": 5
+    },
+    "crop": {
+     "top1_spu": "lining_8550622_8555497",
+     "score": 0.938,
+     "hit": true,
+     "same_leaf_in_top5": 5
+    }
+   },
+   "gap": 0.1607
+  },
+  {
+   "spu": "12064314",
+   "name": "轻旗男子板鞋经典休闲鞋AGCW043-8",
+   "leaf": "",
+   "exact_top1": {
+    "spu": "lining_12064314_12067348",
+    "score": 1.0,
+    "hit": true
+   },
+   "exact_top5": [
+    {
+     "pid": "lining_12064314_12067348",
+     "score": 1.0,
+     "name": "轻旗男子板鞋经典休闲鞋AGCW043-8"
+    },
+    {
+     "pid": "lining_12064314_12067349",
+     "score": 1.0,
+     "name": "轻旗男子板鞋经典休闲鞋AGCW043-8"
+    },
+    {
+     "pid": "lining_12064314_12064315",
+     "score": 1.0,
+     "name": "轻旗男子板鞋经典休闲鞋AGCW043-8"
+    },
+    {
+     "pid": "lining_12064314_12067347",
+     "score": 1.0,
+     "name": "轻旗男子板鞋经典休闲鞋AGCW043-8"
+    },
+    {
+     "pid": "lining_12064314_12067350",
+     "score": 1.0,
+     "name": "轻旗男子板鞋经典休闲鞋AGCW043-8"
+    }
+   ],
+   "distorted": {
+    "resize": {
+     "top1_spu": "lining_12064314_12067348",
+     "score": 0.9848,
+     "hit": true,
+     "same_leaf_in_top5": 5
+    },
+    "jpeg": {
+     "top1_spu": "lining_12064314_12067347",
+     "score": 0.9958,
+     "hit": true,
+     "same_leaf_in_top5": 5
+    },
+    "crop": {
+     "top1_spu": "lining_12064314_12067348",
+     "score": 0.9649,
+     "hit": true,
+     "same_leaf_in_top5": 5
+    }
+   },
+   "gap": 0.0
+  }
+ ],
+ "negatives": [
+  {
+   "case": "solid_red",
+   "top1_score": 0.6606,
+   "top1": "【米兰走秀同款】中国李宁悟道BOOT LOW女子潮流运动鞋A"
+  },
+  {
+   "case": "solid_white",
+   "top1_score": 0.6363,
+   "top1": "LI-NING 1990鹰姿女子高尔夫鞋AGFV008-5"
+  },
+  {
+   "case": "noise",
+   "top1_score": 0.5389,
+   "top1": "LI-NING 1990鹰姿女子高尔夫鞋AGFV008-5"
+  },
+  {
+   "case": "gradient",
+   "top1_score": 0.6053,
+   "top1": "LI-NING 1990男子休闲鞋ALLW007-2"
+  },
+  {
+   "case": "text_logo",
+   "top1_score": 0.6285,
+   "top1": "LI-NING 1990 观岚 男子 运动经典鞋 ALJW0"
+  }
+ ],
+ "hybrid": [
+  {
+   "image_spu": "12268485",
+   "image_leaf": "",
+   "query": "篮球鞋",
+   "results": [
+    {
+     "pid": "lining_12268485_12268486",
+     "score": 0.0164,
+     "name": "飞电7 ELITE男女同款䨻丝反光轻量高回弹竞速比赛跑鞋",
+     "src": "hybrid"
+    },
+    {
+     "pid": "lining_11908201_11913175",
+     "score": 0.0164,
+     "name": "吉米巴特勒ALL AROUND - JB PE男子篮球文",
+     "src": "hybrid"
+    },
+    {
+     "pid": "lining_12268485_12263510",
+     "score": 0.0161,
+     "name": "飞电7 ELITE男女同款䨻丝反光轻量高回弹竞速比赛跑鞋",
+     "src": "hybrid"
+    },
+    {
+     "pid": "lining_11908201_11908207",
+     "score": 0.0161,
+     "name": "吉米巴特勒ALL AROUND - JB PE男子篮球文",
+     "src": "hybrid"
+    },
+    {
+     "pid": "lining_12268485_12263511",
+     "score": 0.0159,
+     "name": "飞电7 ELITE男女同款䨻丝反光轻量高回弹竞速比赛跑鞋",
+     "src": "hybrid"
+    }
+   ]
+  },
+  {
+   "image_spu": "11863783",
+   "image_leaf": "",
+   "query": "羽毛球鞋",
+   "results": [
+    {
+     "pid": "lining_11863783_11858780",
+     "score": 0.0164,
+     "name": "越影5 PRO女子反光轻量高回弹缓震保护跑鞋ARHW00",
+     "src": "hybrid"
+    },
+    {
+     "pid": "lining_11726751_11718707",
+     "score": 0.0164,
+     "name": "雷霆音爆男女同款羽毛球训练鞋AYTV005-4",
+     "src": "hybrid"
+    },
+    {
+     "pid": "lining_11863783_11863785",
+     "score": 0.0161,
+     "name": "越影5 PRO女子反光轻量高回弹缓震保护跑鞋ARHW00",
+     "src": "hybrid"
+    },
+    {
+     "pid": "lining_11726751_11718714",
+     "score": 0.0161,
+     "name": "雷霆音爆男女同款羽毛球训练鞋AYTV005-4",
+     "src": "hybrid"
+    },
+    {
+     "pid": "lining_11863783_11863787",
+     "score": 0.0159,
+     "name": "越影5 PRO女子反光轻量高回弹缓震保护跑鞋ARHW00",
+     "src": "hybrid"
+    }
+   ]
+  },
+  {
+   "image_spu": "11453446",
+   "image_leaf": "",
+   "query": "跑鞋",
+   "results": [
+    {
+     "pid": "lining_11453446_11453447",
+     "score": 0.0164,
+     "name": "赤兔8女子反光轻量竞速训练跑鞋ARPV004-5",
+     "src": "hybrid"
+    },
+    {
+     "pid": "lining_11356948_11356951",
+     "score": 0.0164,
+     "name": "吾跃 3.0女子休闲慢跑鞋ARSV024-7",
+     "src": "hybrid"
+    },
+    {
+     "pid": "lining_11453446_11456470",
+     "score": 0.0161,
+     "name": "赤兔8女子反光轻量竞速训练跑鞋ARPV004-5",
+     "src": "hybrid"
+    },
+    {
+     "pid": "lining_12045720_12050709",
+     "score": 0.0161,
+     "name": "吾跃4 v2男子休闲慢跑鞋ARSW171-1",
+     "src": "hybrid"
+    },
+    {
+     "pid": "lining_11453446_11456467",
+     "score": 0.0159,
+     "name": "赤兔8女子反光轻量竞速训练跑鞋ARPV004-5",
+     "src": "hybrid"
+    }
+   ]
+  }
+ ],
+ "summary": {
+  "exact_top1_hit_rate": 0.0,
+  "distorted_hit_rate": {
+   "resize": 1.0,
+   "jpeg": 1.0,
+   "crop": 1.0
+  },
+  "exact_top1_score": {
+   "min": 0,
+   "max": 0,
+   "avg": 0.0
+  },
+  "avg_gap_top1_top2": 0.0321,
+  "same_leaf_in_top5": {
+   "resize": 5.0,
+   "jpeg": 5.0,
+   "crop": 5.0
+  },
+  "elapsed_s": 71.4
+ }
+}
